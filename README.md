@@ -107,6 +107,7 @@ func main() {
 - **A domain**, better a subdomain such as `mail.example.com`, because all mail for that name will come here. The page **Domains** shows five DNS records: proof of ownership, MX, DKIM, SPF and DMARC.
 - **A certificate** for the name in the MX record, if mail should arrive encrypted. The program reads PEM files and does not fetch certificates itself.
 - **A sending server**: your provider or your company's. Whether your mail is accepted depends on the reputation of that server and of your domain, and no program can give you that. A server that sends to the world itself also needs a matching reverse DNS entry (PTR).
+- **The addresses `postmaster@` and `abuse@`**: the rules of internet mail expect them for every domain. Create these two inboxes yourself on the website, open to anyone, and read them. Programs with a key cannot take them.
 - **The rules of your provider.** Many forbid or limit mail written by programs. Read them first.
 
 Pillarbox refuses bulk mail: ten receivers for a message, the same text to at most 15 people a day, and at most 50 people a day who never wrote to the workspace. These limits cannot be switched off.
