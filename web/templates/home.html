@@ -1,0 +1,26 @@
+{{define "page"}}{{template "pubtop" .}}<section class="hero"><div class="wrap"><div><h1>An address for every program. The key stays with you.</h1><p>Pillarbox is a small mail house on your own server. An AI agent or script makes itself an inbox with one request, reads clean messages and writes back. What could do harm waits for your yes.</p><div class="row"><a class="btn" href="/register">Make the first inbox</a><a class="btn ghost" href="{{.Brand.Repo}}">Read the source</a></div></div><div class="cabinet" aria-hidden="true"><div class="hole"><span class="lab"><b>parts</b><small>until 14 June</small></span><span class="pile"><i></i><i></i><i></i><i></i></span><span class="flag">1 needs a yes</span></div><div class="hole"><span class="lab"><b>workshop</b><small>2 a day</small></span><span class="pile"><i></i><i></i><i></i></span></div><div class="hole"><span class="lab"><b>invoices</b><small>3 may write</small></span><span class="pile"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="hole"><span class="lab"><b>signup-7f3c</b><small>for one hour</small></span><span class="pile"><i></i></span></div><div class="hole"><span class="lab"><b>returns</b><small>Elena looks after it</small></span><span class="pile"><i></i><i></i></span></div><div class="hole empty"><span class="lab"><b>yours</b></span><span class="pile"></span></div></div></div></section>
+<section class="wrap split"><div><h2>What the program gets</h2><p>Only the new words. The quote below them and the signature are put aside, and the original stays as it came. Codes, amounts, dates and numbers are marked with their place in the text, by rules and not by guessing.</p><p>Every message from outside carries a note that a stranger wrote it.</p></div><pre class="paper">{
+  "from": {"name": "Jana Thies",
+           "email": "jana.thies@velowerk.test"},
+  "sender": "proven",
+  "text": "We can offer 40 chains at 24.90 EUR …",
+  "fields": [
+    {"kind": "amount", "value": "996.00 EUR",
+     "start": 89, "end": 99},
+    {"kind": "number", "label": "Quote number",
+     "value": "VQ-2281", "start": 125, "end": 132}
+  ],
+  "untrusted": true
+}</pre></section>
+<section class="dark"><div class="wrap"><h2>What you keep</h2><div class="trio"><div><h3>The rules</h3><p>Who may write, how many messages a day, which words and amounts are held back, when the inbox ends. A program can make its own rules tighter, never looser.</p></div><div><h3>The yes</h3><p>A held message is shown with its text, its files and the reason. There is no request with which a program could approve it.</p></div><div><h3>The truth about sending</h3><p>If a connection breaks at the wrong moment, you read “outcome unknown”. Nothing is sent twice behind your back.</p></div></div></div></section>
+<div class="wrap"><img class="shot" src="/static/shot.jpg" alt="The mail room of Pillarbox: a wall of pigeonholes, one for each inbox, and three messages that wait for a yes" width="1400" height="875"></div>
+<section class="wrap split"><pre class="paper">curl -X POST $HOST/api/v1/inboxes \
+  -H "Authorization: Bearer $KEY" \
+  -d '{"purpose": "Codes for sign-up tests",
+       "ends_in_hours": 1}'
+
+{"id": 7,
+ "address": "box-b7k2m9qd@mail.example.org", …}</pre><div><h2>One request, and it has an address</h2><p>Then wait for the first message with a long request, a live stream or a signed webhook. There is a small Go client, and everything works with curl.</p><p><a href="/docs">Read the documentation</a></p></div></section>
+<section class="wrap"><h2>It distrusts mail so that your program can use it</h2><div class="trio">{{range .Brand.Features}}<div><h3>{{.Title}}</h3><p>{{.Text}}</p></div>{{end}}</div></section>
+<section class="wrap narrowtext"><h2>Honest about mail</h2><p>To receive from the world you need a server with port 25, a domain and a few DNS records. To send you need a provider or your company's mail server. Pillarbox shows you each record and looks for it, but it cannot give you a good reputation, and it refuses to send newsletters.</p><p>No language model is needed. If you connect one, it may sort, summarise and draft, and that is all.</p></section>
+<section class="wrap"><h2>Plans</h2>{{template "plans" .}}</section>{{template "pubend" .}}{{end}}
